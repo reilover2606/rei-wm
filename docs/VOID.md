@@ -1,9 +1,6 @@
 # rei-wm on Void Linux
 
-Install and run notes for Void. **Written without a Void machine to try them on**: the package names below are from memory
-of the Void repositories, not checked against them. If `xbps-install` says it cannot find one, look for it with
-`xbps-query -Rs <word>`, or find the package that owns a file with `xlocate <file>` (from `xtools`), for instance
-`xlocate pkgconfig/xcb-xfixes.pc`. What rei-wm itself needs is certain; only the Void spelling of it is a guess.
+Install and run notes for Void.
 
 ## Packages
 
@@ -13,7 +10,7 @@ of the Void repositories, not checked against them. If `xbps-install` says it ca
 sudo xbps-install -S meson ninja pkg-config gcc git \
     wayland-devel wayland-protocols libevent-devel MesaLib-devel libxkbcommon-devel \
     cairo-devel pango-devel fontconfig-devel libxcb-devel \
-    libdrm-devel libinput-devel seatd-devel eudev-libudev-devel \
+    libdrm-devel libinput-devel libseat-devel eudev-libudev-devel \
     xcb-util-cursor-devel pipewire-devel qt6-base-devel
 ```
 
@@ -25,7 +22,7 @@ sudo xbps-install -S meson ninja pkg-config gcc git \
 | Mesa (EGL, GLES 3, GBM headers) | `MesaLib-devel` | always (the renderer) and the DRM backend |
 | xkbcommon | `libxkbcommon-devel` | always |
 | Cairo, Pango, fontconfig | `cairo-devel pango-devel fontconfig-devel` | the toolbar's text and pictures |
-| **DRM backend** (needed for a real screen) | `libdrm-devel libinput-devel seatd-devel eudev-libudev-devel` | `-Ddrm=enabled` |
+| **DRM backend** (needed for a real screen) | `libdrm-devel libinput-devel libseat-devel eudev-libudev-devel` | `-Ddrm=enabled` |
 | **Xwayland support** | `libxcb-devel` (it includes `xcb-xfixes`, used for copy and paste with X11 programs), optionally `xcb-util-cursor-devel` (X windows then show your cursor theme) | `-Dxwayland=enabled` |
 | **PipeWire volume** | `pipewire-devel` | `-Daudio=enabled` |
 | **Settings app** | `qt6-base-devel` | `-Dsettings=enabled` |
